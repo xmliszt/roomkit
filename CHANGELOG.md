@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.2
+
+- Find a Data privacy notice in Settings and on the landing page that explains local file storage, on-device models, and what Claude Code or Codex may send to its provider.
+
 ## 0.1.1
 
 - Correct translations across all 18 supported languages, including room reconstruction guidance, editor controls, and setup instructions.
