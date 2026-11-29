@@ -37,6 +37,15 @@ test("an existing install opens in English and shows the language setting", asyn
     );
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(
+      page.getByRole("heading", { name: "Data privacy" }),
+    ).toBeVisible();
+    await expect(page.locator("#privacy")).toContainText(
+      /local files on the computer where it’s installed.*Downloaded Roomkit models run on that computer/,
+    );
+    await expect(page.locator("#privacy")).toContainText(
+      /cloud processing.*Anthropic account configured on that computer.*OpenAI account configured there/,
+    );
+    await expect(
       page.getByRole("button", { name: "Continue", exact: true }),
     ).toHaveCount(0);
     await page.getByRole("link", { name: "Projects", exact: true }).click();

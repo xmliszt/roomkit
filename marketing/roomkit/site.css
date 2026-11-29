@@ -171,7 +171,7 @@ section[id] {
 
 .footer-inner {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto auto 1fr auto auto;
   align-items: center;
   justify-items: start;
   column-gap: clamp(8px, 2vw, 24px);
@@ -331,6 +331,10 @@ section[id] {
 .hero-copy p,
 .section-copy p {
   max-width: 37ch;
+}
+
+.privacy-copy p {
+  max-width: 62ch;
 }
 
 .label {
@@ -1104,8 +1108,7 @@ a,
   .footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .footer-license,
-  .footer-top {
+  .footer-inner a:nth-child(even) {
     justify-self: end;
     text-align: end;
   }

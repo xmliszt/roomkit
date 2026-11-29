@@ -361,6 +361,12 @@ export function SettingsPage(props: SettingsPageProps) {
         {loginStarted && t("setup.finishSignIn")}
       </output>
       <SettingsLanguage />
+      <RowSection sectionId="privacy" title={t("privacy.title")}>
+        <div className="flex flex-col gap-y-2 pt-3 text-ink-dim">
+          <p>{t("privacy.localData")}</p>
+          <p>{t("privacy.cloudAgents")}</p>
+        </div>
+      </RowSection>
       <GuidedSetup
         sectionId="setup"
         key={props.initialChoice}

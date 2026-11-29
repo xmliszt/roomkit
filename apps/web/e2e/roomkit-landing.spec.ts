@@ -742,6 +742,29 @@ test("the footer wordmark replays its left-to-right reveal on reentry", async ({
   await expect.poll(readOffsets).toEqual(Array(7).fill(0));
 });
 
+test("the footer links to the data privacy notice on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/room-preview.js", (route) => route.abort());
+  await page.goto(landingUrl);
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Data privacy" })
+    .click();
+
+  await expect(page).toHaveURL(`${landingUrl}#privacy`);
+  const privacy = page.getByRole("region", { name: "Data privacy" });
+  await expect(privacy.getByRole("heading")).toBeInViewport();
+  await expect(privacy).toContainText(
+    /no cloud storage or hosted database.*Downloaded Roomkit models run on that computer/,
+  );
+  await expect(privacy).toContainText(
+    /cloud processing.*Anthropic account configured on that computer.*OpenAI account configured there/,
+  );
+});
+
 test("the footer opens the app tray and closing it restores focus", async ({
   page,
 }) => {

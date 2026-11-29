@@ -184,6 +184,9 @@ const pages = await Promise.all(
     }).replaceAll("<", "\\u003c");
     const values = {
       ...renderInlineCopy({ copy, app }),
+      privacyTitle: escapeHtml(app["privacy.title"]),
+      privacyLocalData: escapeHtml(app["privacy.localData"]),
+      privacyCloudAgents: escapeHtml(app["privacy.cloudAgents"]),
       macDmgUrl: hostedRelease
         ? "/downloads/Roomkit.dmg"
         : escapeHtml(macRelease.dmg),
