@@ -39,7 +39,7 @@
     "@types/node": "24.10.0",
     "@types/three": "0.187.0",
     "@types/ws": "8.18.2",
-    "@vercel/blob": "2.9.0",
+    "@vercel/blob": "3.0.1",
     "gltf-validator": "2.0.0-dev.3.10",
     "jsdom": "31.0.1",
     "three": "0.187.0",
