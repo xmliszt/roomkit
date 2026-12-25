@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.3
+
+- Install Roomkit from your browser, or add it to your home screen, to open it in its own window with the Roomkit icon.
+- Fix a flaw that let a malicious WebSocket client exhaust the daemon's memory. This updates ws to 8.23.0. ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr))
+- Update zod to 4.6.7 and lucide-react to 1.79.0. Update the release workflow to upload-artifact 7.0.2 and download-artifact 8.0.2.
+
 ## 0.1.2
 
 - Find a Data privacy notice in Settings and on the landing page that explains local file storage, on-device models, and what Claude Code or Codex may send to its provider.
